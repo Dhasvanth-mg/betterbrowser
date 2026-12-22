@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "category",
+      "fact",
+      "inference",
+      "tags",
+      "channel",
+      "role",
+      "place",
+      "x",
+      "y",
+      "start",
+      "end",
+      "source",
+      "url",
+      "kind",
+      "limit",
+      "primary"
+    ],
+    "properties": {
+      "id": {
+        "type": "number"
+      },
+      "title": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "fact": {
+        "type": "string"
+      },
+      "inference": {
+        "type": "string"
+      },
+      "tags": {
+        "type": "string"
+      },
+      "channel": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "place": {
+        "type": "string"
+      },
+      "x": {
+        "type": "number"
+      },
+      "y": {
+        "type": "number"
+      },
+      "start": {
+        "type": "number"
+      },
+      "end": {
+        "type": "number"
+      },
+      "source": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "kind": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "string"
+      },
+      "primary": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "better-browser",
+  "productName": "Better Browser",
+  "version": "0.4.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "smoke": "electron . --smoke",
+    "package": "node package-win.cjs",
+    "gods-eye:setup": "node setup-gods-eye.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "he": "^2.0.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

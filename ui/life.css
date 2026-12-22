@@ -1,0 +1,224 @@
+#body .personTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 21px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--wash);
+  margin: 14px 0;
+}
+.personTop h3 {
+  margin: 2px 0 5px;
+}
+.personTop > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+#body .personTop > div:nth-child(2) {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.personTop select {
+  max-width: 220px;
+}
+#body .profileButton {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 8px 15px;
+}
+#body .feedFilters,
+.eventBar,
+.personActions,
+.mapChoices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+#body .feedFilters {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 9px;
+}
+#body .feedFilters button {
+  font-variant-numeric: tabular-nums;
+  padding: 7px 12px;
+}
+#body .feedFilters .selected {
+  background: var(--accent);
+  color: var(--panel);
+}
+.lifeStatus {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 2px 0 15px;
+}
+#body .stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+#body .story {
+  width: 100%;
+  margin: 0;
+  padding: 19px 21px;
+  border-top: 3px solid var(--accent);
+}
+.story h3 {
+  font-size: 23px;
+}
+#body .story[data-channel="Heard"] {
+  border-top-color: #ba7937;
+}
+#body .story[data-channel="Watched"] {
+  border-top-color: #75739f;
+}
+#body .story[data-channel="Discussed"] {
+  border-top-color: #42839a;
+}
+#body .story details {
+  margin-top: 9px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+#body .story .link {
+  font-size: 13px;
+  max-width: 100%;
+}
+.story .row {
+  gap: 4px;
+}
+#body .eventRow {
+  border: 1px solid var(--rule);
+  padding: 12px 18px;
+  background: var(--panel);
+  border-radius: 12px;
+  margin: 9px 0;
+}
+.eventRow label {
+  margin: 3px 0;
+}
+#personForm .grid {
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+#personForm .accessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 10px;
+}
+#body .personActions {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 10px 14px;
+  border-radius: 9px;
+  box-shadow: 0 6px 30px #13302114;
+}
+#body .lifeCounts {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+#body .dailyTopic {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+#body .dailyTopic > summary {
+  font-size: 16px;
+  padding: 6px 0;
+}
+#body .dailyTopic > summary span {
+  font-size: 13px;
+  margin-left: 12px;
+}
+#body .dailyTopic > .stories:not(:empty) {
+  margin-top: 14px;
+}
+#personStatus {
+  flex: 1;
+  color: var(--sub);
+  font-size: 13px;
+  min-width: 130px;
+}
+.eventBar button,
+.mapChoices button {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+.mapChoices button {
+  max-width: 265px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.mapChoices .selected {
+  border-color: var(--accent);
+}
+#body .topicNet {
+  background: var(--wash);
+  width: 100%;
+  margin: 0 auto 15px;
+  display: block;
+  height: auto;
+}
+#body .topicNet text {
+  stroke: none;
+  font-weight: 500;
+  font-size: 16px;
+}
+#body .topicNet g {
+  cursor: pointer;
+}
+#body .topicNet g:hover rect,
+#body .topicNet g:focus rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+#nav button {
+  padding: 5px 10px;
+}
+#nav {
+  display: grid;
+  gap: 1px;
+}
+#lens .muted {
+  font-size: 12px;
+}
+#heading h1 {
+  font-size: clamp(29px, 3vw, 42px);
+}
+#timeline {
+  margin: 13px auto;
+}
+main > section {
+  padding-top: 23px;
+}
+main > aside {
+  padding-top: 17px;
+}
+@media (min-width: 1250px) {
+  #body .stories {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+#body .learning {
+  padding: 14px;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.locationDetail {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+#body .lifeStatus {
+  margin-bottom: 1px;
+}
+#body .journal {
+  margin: 10px 0;
+}
