@@ -20,6 +20,7 @@ const { createStore } = require("./cases.cjs");
 const news = require("./news.cjs");
 const globe = require("./godseye.cjs");
 const smoke = process.argv.includes("--smoke");
+const mac = process.platform === "darwin";
 if (smoke)
   app.setPath(
     "userData",
@@ -196,7 +197,7 @@ function open(url, priv = false, group = "") {
       if (!valid(typeof url === "string" ? url : url.url)) e.preventDefault();
     });
   wc.on("before-input-event", (e, input) => {
-    if (input.type !== "keyDown" || !input.control) return;
+    if (input.type !== "keyDown" || !(mac ? input.meta : input.control)) return;
     const k = input.key.toLowerCase();
     if (["l", "t", "w"].includes(k)) {
       e.preventDefault();
@@ -610,6 +611,8 @@ app
     };
     Menu.setApplicationMenu(
       Menu.buildFromTemplate([
+        // macOS uses the first menu as the app's own, so it gets one.
+        ...(mac ? [{ role: "appMenu" }] : []),
         {
           label: "Browser",
           submenu: [
@@ -641,11 +644,12 @@ app
               accelerator: "CmdOrCtrl+Shift+S",
               click: () => capture(),
             },
-            { role: "quit" },
+            ...(mac ? [] : [{ role: "quit" }]),
           ],
         },
         { role: "editMenu" },
         { role: "viewMenu", submenu: [{ role: "togglefullscreen" }] },
+        ...(mac ? [{ role: "windowMenu" }] : []),
       ]),
     );
     win.setMenuBarVisibility(false);

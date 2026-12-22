@@ -33,6 +33,7 @@ body {
   color: var(--ink);
   font:
     14px/1.5 "Segoe UI",
+    system-ui,
     sans-serif;
 }
 button,
@@ -359,7 +360,7 @@ svg {
   touch-action: none;
 }
 svg text {
-  font: 16px "Segoe UI";
+  font: 16px "Segoe UI", system-ui, sans-serif;
   fill: var(--ink);
   stroke: var(--land);
   stroke-width: 4;

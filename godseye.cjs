@@ -13,8 +13,10 @@ let child = null,
 function folder() {
   return [
     path.join(__dirname, "vendor", "gods-eye-view"),
-    // The packaged build sits in out/<name>/resources/app.
+    // The packaged build sits in out/<name>/resources/app, or on a Mac in
+    // out/<name>/Better Browser.app/Contents/Resources/app.
     path.resolve(__dirname, "..", "..", "..", "..", "vendor", "gods-eye-view"),
+    path.resolve(__dirname, "..", "..", "..", "..", "..", "..", "vendor", "gods-eye-view"),
   ].find((d) => fs.existsSync(path.join(d, "node_modules", "vite", "bin", "vite.js")));
 }
 async function answers(url) {

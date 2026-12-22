@@ -1,10 +1,10 @@
 # Better Browser
 
-A Windows desktop browser with a local historical research collection. Version 0.4 looks up worldwide dated records in Discover and includes a curated Kaveri delta case study from 1200 to 1270 CE. The default lens is a merchant in 1250. No account or model is required.
+A Windows and macOS desktop browser with a local historical research collection. Version 0.4 looks up worldwide dated records in Discover and includes a curated Kaveri delta case study from 1200 to 1270 CE. The default lens is a merchant in 1250. No account or model is required.
 
 ## Start exploring
 
-Open Better Browser.exe from the complete Windows build directory. In Discover, type a place such as Chicago and a year such as 1973. Wait briefly or press Enter. The first place match supplies coordinates. Check Matching places if several towns share a name. You can also enter decimal latitude and longitude. Change the radius, use the year buttons or drag the timeline. Editing a date outside a snapshot starts a new location search. The search field filters the returned page by keywords. Use World research for additional record layers and pages.
+Open Better Browser.exe from the complete Windows build directory, or Better Browser.app from the Mac build. In Discover, type a place such as Chicago and a year such as 1973. Wait briefly or press Enter. The first place match supplies coordinates. Check Matching places if several towns share a name. You can also enter decimal latitude and longitude. Change the radius, use the year buttons or drag the timeline. Editing a date outside a snapshot starts a new location search. The search field filters the returned page by keywords. Use World research for additional record layers and pages.
 
 For worldwide searches the app sends the place name to Open-Meteo and a geographic and date query to Wikidata. Results are unreviewed. A building may have its modern name and several different date statements. Dates & references retrieves precision, qualifications and attached sources. Use Add transmission evidence to record a cited claim, journey, limitations and optional researcher judgements. Save a workspace to preserve the record set. Copy the first lens to the second in Compare and change literacy or language to explore a supported route. Pin up to six additional perspectives.
 
@@ -14,7 +14,9 @@ Atlas can load a regional boundary reconstruction at or before the selected year
 
 Install Node 22.14 or newer with npm. In PowerShell, run `./setup.ps1` once, then `npm start`. The Windows launcher `Better Browser.cmd` uses the installed Electron binary. Alternatively run `npm ci`, `npm test` and `npm run smoke` individually. The first Electron launch may download Chromium. Set BB_LIVE to 1 to include external sources, the artwork viewer and Chicago regression. Run npm run package on Windows to assemble the unsigned executable and runtime under out. Close that build before rebuilding. The packaged application uses a separate Chromium profile from the development shell. Both read the same local research database.
 
-Use the upper address field for websites or Google searches. Ctrl+T starts a new search, Ctrl+L selects the address, Ctrl+W closes the current page. Select Better Browser to return to research. Group names sort tabs together. Choose a second page under Split. The left page owns the toolbar.
+On a Mac, run `./setup.sh` once, then `npm start` or double-click `Better Browser.command`. `npm run package` on a Mac builds `Better Browser.app` under out. It is signed only for that computer, so it is not fit to hand to someone else.
+
+Use the upper address field for websites or Google searches. Ctrl+T starts a new search, Ctrl+L selects the address, Ctrl+W closes the current page. On a Mac use Command in place of Ctrl. Select Better Browser to return to research. Group names sort tabs together. Choose a second page under Split. The left page owns the toolbar.
 
 In Discover, search “What lies beyond my kingdom?” and inspect the Barus entries. Compare a merchant with a farmer, then change literacy to None. Direct reading drops to zero while secondhand access remains possible. Switch to Comparative perspective to see the source description beside each inference. Searching uses keywords, so try “trade” if a longer question misses relevant results.
 
@@ -24,7 +26,7 @@ Archives searches Internet Archive, Open Library, Wikidata and Art Institute of 
 
 ## Cases and evidence
 
-Open a web page and press Capture or Ctrl+Shift+S. The app saves the visible part of the screen and an MHTML page archive, with the address, UTC time and a SHA-256 hash of each file. Check files reports whether either file has changed or gone missing since. The hashes live in the local database, so this detects accidental or casual changes and is not proof against someone who controls the computer.
+Open a web page and press Capture or Ctrl+Shift+S (Command+Shift+S on a Mac). The app saves the visible part of the screen and an MHTML page archive, with the address, UTC time and a SHA-256 hash of each file. Check files reports whether either file has changed or gone missing since. The hashes live in the local database, so this detects accidental or casual changes and is not proof against someone who controls the computer.
 
 On the Cases page, create a case before capturing so new captures are filed in it. Add people, organisations, domains, places and events, then link them. Each link cites at least one capture and is graded for source reliability (A to F) and information credibility (1 to 6). Dated entities and captures form the timeline, and entities with coordinates appear on the map. Captures and cases are stored unencrypted under the evidence folder and library database, including captures taken from private tabs.
 
@@ -42,7 +44,7 @@ It compares headlines only, not article text. The lean labels in [data/outlets.j
 npm run gods-eye:setup
 ```
 
-This downloads a fixed, reviewed version into `vendor/gods-eye-view` with install scripts disabled. Open it from the God's Eye page, from the 3D globe link beside a looked-up place, or from a case entity with coordinates. Better Browser starts its server on this computer and stops it on exit. Provider keys already in your Windows environment are withheld from it; enter keys in its own settings panel if you want the features that need them, and check the cost first. Its data feeds carry their own terms, several for personal or non-commercial use only. See its DATA_SOURCES.md.
+This downloads a fixed, reviewed version into `vendor/gods-eye-view` with install scripts disabled. Open it from the God's Eye page, from the 3D globe link beside a looked-up place, or from a case entity with coordinates. Better Browser starts its server on this computer and stops it on exit. Provider keys already in your computer's environment are withheld from it; enter keys in its own settings panel if you want the features that need them, and check the cost first. Its data feeds carry their own terms, several for personal or non-commercial use only. See its DATA_SOURCES.md.
 
 
 

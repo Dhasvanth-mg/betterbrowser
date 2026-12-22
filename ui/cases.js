@@ -8,6 +8,8 @@ const infoGrades = {
   1: "Confirmed", 2: "Probably true", 3: "Possibly true",
   4: "Doubtful", 5: "Improbable", 6: "Cannot be judged",
 };
+const captureKeys = navigator.userAgent.includes("Mac OS") ? "⌘⇧S" : "Ctrl+Shift+S";
+document.getElementById("capture").title = "Capture evidence (" + captureKeys + ")";
 let caseData = { cases: [], captures: [], current: "" },
   captureTimer;
 const openCase = () => caseData.cases.find((c) => c.id === caseData.current);
@@ -24,7 +26,7 @@ function showCaptured(s) {
   clearTimeout(captureTimer);
   captureTimer = setTimeout(() => {
     button.textContent = "Capture";
-    button.title = "Capture evidence (Ctrl+Shift+S)";
+    button.title = "Capture evidence (" + captureKeys + ")";
   }, 4000);
   toast(s.message);
   if (page === "Cases") draw();
@@ -69,7 +71,7 @@ async function drawCases(n) {
   const current = openCase();
   const picker = `<div class="row"><select id="casePick" aria-label="Open case"><option value="">No case open</option>${data.cases.map((c) => `<option value="${c.id}" ${c.id === data.current ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
  <input id="caseName" placeholder="New case name" aria-label="New case name">${btn("Create case", "caseNew", "", "accent")}</div>
- <p class="muted">Press Capture or Ctrl+Shift+S on any web page. It saves the visible screen and a page archive with their hashes, filed in the open case. Files are not encrypted, and private tab captures are written to disk too.</p>`;
+ <p class="muted">Press Capture or ${captureKeys} on any web page. It saves the visible screen and a page archive with their hashes, filed in the open case. Files are not encrypted, and private tab captures are written to disk too.</p>`;
   const shown = data.captures.filter((c) => !current || !c.caseId || c.caseId === current.id);
   const captures = `<h3>Evidence</h3>${shown.map((c) => captureRow(c, current) + (current && !c.caseId ? '<p class="muted">Not filed in a case.</p>' : "")).join("") || '<p class="muted">Nothing captured yet.</p>'}`;
   if (!current) {
