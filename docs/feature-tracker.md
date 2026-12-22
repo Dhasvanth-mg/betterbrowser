@@ -81,3 +81,5 @@ Package: app files rebuilt and packaged smoke passed. An app window that was alr
 
 ## 2026-12-22 | Commit and push
 In progress. Commit the project and push to origin. Acceptance: no secrets, dependencies, installed third party code or build output committed, and origin matches the local branch. Remaining work: review, commit, push, confirm.
+
+Outcome. Committed 65 files as e2853cc and pushed to origin main, the first commit in the public repository. Verified: 43 unit tests passed before committing, a search for keys and personal paths found none, and the remote main hash matched the local one. Excluded: node_modules, out and vendor. Setting up automatic commits after future changes was not done.
